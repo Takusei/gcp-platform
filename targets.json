@@ -119,5 +119,17 @@
     "build_context": ".",
     "dockerfile": "dockerfile",
     "workflow": "deploy-pdm-agent-chatkit-service.yml"
+  },
+  {
+    "local_path": "hacker-hub",
+    "repository": "Takusei/hacker-hub",
+    "kind": "job",
+    "region": "asia-east1",
+    "target": "hacker-hub-job",
+    "registry_repository": "hacker-hub",
+    "image_name": "job",
+    "build_context": ".",
+    "dockerfile": "backend/Dockerfile.job",
+    "workflow": "deploy-hacker-hub-job.yml"
   }
 ]

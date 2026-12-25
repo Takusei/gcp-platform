@@ -43,7 +43,7 @@ def main():
     failed = []
     for target in targets:
         try:
-            result = inventory(target, args.project, args.region)
+            result = inventory(target, args.project, target.get("region", args.region))
             results.append(result)
             print(f"OK {target['kind']:7} {target['target']}: {result['runtime_service_account']}")
         except (subprocess.CalledProcessError, KeyError, ValueError) as exc:
