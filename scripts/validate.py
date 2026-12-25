@@ -34,8 +34,8 @@ def main():
     secrets = set(shared["on"]["workflow_call"]["secrets"])
     expected_secrets = {"workload_identity_provider", "deploy_service_account"}
     assert secrets == expected_secrets
-    assert len(targets) == 11
-    assert len({t["repository"] for t in targets}) == 9
+    assert len(targets) == 12
+    assert len({t["repository"] for t in targets}) == 10
     assert len({(t['kind'], t['target']) for t in targets}) == len(targets)
     for target in targets:
         if args.shared_only:
@@ -49,6 +49,8 @@ def main():
         assert job["uses"] == "Takusei/gcp-platform/.github/workflows/deploy-cloud-run.yml@main"
         assert set(job["with"]) == declared
         assert set(job["secrets"]) == secrets
+        if "region" in target:
+            assert job["with"]["region"] == target["region"]
         for field in ("kind", "target", "registry_repository", "image_name", "build_context", "dockerfile"):
             assert job["with"][field] == target[field], (path, field)
         assert (repo / target["dockerfile"]).is_file()
@@ -78,7 +80,7 @@ def main():
         ast.parse(path.read_text(), filename=str(path))
     for path in ROOT.rglob("*.tf"):
         assert path.read_text().count("{") == path.read_text().count("}"), path
-    print("PASS: " + ("shared workflow" if args.shared_only else "11 callers / 9 repositories, paths, remotes, credential exclusions") + ", shell/Python syntax")
+    print("PASS: " + ("shared workflow" if args.shared_only else "12 callers / 10 repositories, paths, remotes, credential exclusions") + ", shell/Python syntax")
     print("Terraform brace sanity only; run terraform fmt/validate and actionlint before publication.")
 
 

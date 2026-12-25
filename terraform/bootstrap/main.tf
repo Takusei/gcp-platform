@@ -21,7 +21,7 @@ locals {
     "Takusei/line-webhook", "Takusei/line-poster",
     "Takusei/marp-ppt-agent", "Takusei/marp-ppt-api",
     "Takusei/pdm-agent-backend", "Takusei/realEstate",
-    "Takusei/pdm-agent-chatkit",
+    "Takusei/pdm-agent-chatkit", "Takusei/hacker-hub",
   ])
   registries = toset([
     "fastapi-repo", "knowledge-search", "line-webhook", "line-poster",
@@ -87,4 +87,13 @@ resource "google_service_account_iam_member" "runtime_user" {
   service_account_id = "projects/${var.project_id}/serviceAccounts/${each.key}"
   role               = "roles/iam.serviceAccountUser"
   member             = "serviceAccount:${google_service_account.deployer.email}"
+}
+
+# Hacker Hub's job and registry share the Cloud SQL region.
+resource "google_artifact_registry_repository_iam_member" "hacker_hub_writer" {
+  project    = var.project_id
+  location   = "asia-east1"
+  repository = "hacker-hub"
+  role       = "roles/artifactregistry.writer"
+  member     = "serviceAccount:${google_service_account.deployer.email}"
 }
